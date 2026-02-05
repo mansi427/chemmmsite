@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChemMaster — Химия Онлайн</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Боковое меню -->
+        <nav class="sidebar">
+            <div class="logo">
+                <h1>⚗️ ChemMaster</h1>
+            </div>
+            
+            <!-- Переключатель языка -->
+            <div class="language-switcher">
+                <button class="lang-btn active" data-lang="ru">Русский</button>
+                <button class="lang-btn" data-lang="kk">Қазақша</button>
+            </div>
+            
+            <ul class="menu">
+                <li><a href="#" data-tab="periodic-table" class="active" data-i18n="menu_periodic_table">Таблица Менделеева</a></li>
+                <li><a href="#" data-tab="solubility" data-i18n="menu_solubility">Растворимость</a></li>
+                <li><a href="#" data-tab="valency" data-i18n="menu_valency">Валентности</a></li>
+                <li><a href="#" data-tab="metal-activity" data-i18n="menu_metal_activity">Ряд активности</a></li>
+                <li><a href="#" data-tab="indicators" data-i18n="menu_indicators">Индикаторы</a></li>
+                <li><a href="#" data-tab="constants" data-i18n="menu_constants">Константы</a></li>
+                <li><a href="#" data-tab="formulas" data-i18n="menu_formulas">Формулы</a></li>
+                <li><a href="#" data-tab="balancer" data-i18n="menu_balancer">Балансировка реакций</a></li>
+                <li><a href="#" data-tab="molecule" data-i18n="menu_molecule">Модель молекул</a></li>
+                <li><a href="#" data-tab="calculator" data-i18n="menu_calculator">Калькулятор</a></li>
+                <li><a href="#" data-tab="theory" data-i18n="menu_theory">База теории</a></li>
+                <li><a href="#" data-tab="notes" data-i18n="menu_notes">Конспектирование</a></li>
+                <li><a href="#" data-tab="tests" data-i18n="menu_tests">Тесты</a></li>
+            </ul>
+        </nav>
+
+        <!-- Основной контент -->
+        <main class="main-content">
+            <!-- Таблица Менделеева -->
+            <section id="periodic-table" class="content-section active">
+                <h2 data-i18n="periodic_table_title">Периодическая таблица Менделеева</h2>
+                <div class="filters">
+                    <button class="filter-btn active" data-filter="all" data-i18n="filter_all">Все элементы</button>
+                    <button class="filter-btn" data-filter="металл" data-i18n="filter_metals">Металлы</button>
+                    <button class="filter-btn" data-filter="неметалл" data-i18n="filter_nonmetals">Неметаллы</button>
+                    <button class="filter-btn" data-filter="полуметалл" data-i18n="filter_metalloids">Полуметаллы</button>
+                    <button class="filter-btn" data-filter="инертный газ" data-i18n="filter_noble">Инертные газы</button>
+                    <button class="filter-btn" data-filter="щелочные" data-i18n="filter_alkali">Щелочные</button>
+                    <button class="filter-btn" data-filter="щёлочноземельные" data-i18n="filter_alkaline_earth">Щёлочноземельные</button>
+                    <button class="filter-btn" data-filter="переходные" data-i18n="filter_transition">Переходные</button>
+                    <button class="filter-btn" data-filter="галогены" data-i18n="filter_halogens">Галогены</button>
+                    <button class="filter-btn" data-filter="халькогены" data-i18n="filter_chalcogens">Халькогены</button>
+                </div>
+                
+                <!-- Обозначения периодов и групп -->
+                <div class="table-labels">
+                    <div class="periods-label" data-i18n="periods_label">ПЕРИОДЫ</div>
+                    <div class="groups-label" data-i18n="groups_label">ГРУППЫ</div>
+                </div>
+                
+                <div class="periodic-table-container">
+                    <!-- Метки периодов -->
+                    <div class="period-markers">
+                        <div class="period-marker">1</div>
+                        <div class="period-marker">2</div>
+                        <div class="period-marker">3</div>
+                        <div class="period-marker">4</div>
+                        <div class="period-marker">5</div>
+                        <div class="period-marker">6</div>
+                        <div class="period-marker">7</div>
+                    </div>
+                    
+                    <!-- Метки групп -->
+                    <div class="group-markers">
+                        <div class="group-marker">1</div>
+                        <div class="group-marker">2</div>
+                        <div class="group-marker">3</div>
+                        <div class="group-marker">4</div>
+                        <div class="group-marker">5</div>
+                        <div class="group-marker">6</div>
+                        <div class="group-marker">7</div>
+                        <div class="group-marker">8</div>
+                        <div class="group-marker">9</div>
+                        <div class="group-marker">10</div>
+                        <div class="group-marker">11</div>
+                        <div class="group-marker">12</div>
+                        <div class="group-marker">13</div>
+                        <div class="group-marker">14</div>
+                        <div class="group-marker">15</div>
+                        <div class="group-marker">16</div>
+                        <div class="group-marker">17</div>
+                        <div class="group-marker">18</div>
+                    </div>
+                    
+                    <div class="periodic-table-grid" id="periodic-table-grid"></div>
+                </div>
+                
+                <!-- Лантаноиды и Актиноиды -->
+                <div class="lanthanides-actinides">
+                    <div class="series-row">
+                        <div class="series-label" data-i18n="lanthanides_label">Лантаноиды</div>
+                        <div class="series-elements" id="lanthanides-row"></div>
+                    </div>
+                    <div class="series-row">
+                        <div class="series-label" data-i18n="actinides_label">Актиноиды</div>
+                        <div class="series-elements" id="actinides-row"></div>
+                    </div>
+                </div>
+                
+                <!-- Формулы под таблицей -->
+                <div class="table-formulas">
+                    <div class="formula-row">
+                        <div class="formula-label" data-i18n="highest_oxides">Высшие оксиды</div>
+                        <div class="formula-values" id="oxides-row"></div>
+                    </div>
+                    <div class="formula-row">
+                        <div class="formula-label" data-i18n="volatile_hydrides">Летучие водородные соединения</div>
+                        <div class="formula-values" id="hydrides-row"></div>
+                    </div>
+                </div>
+                
+                <!-- Модальное окно с деталями элемента -->
+                <div id="element-modal" class="modal">
+                    <div class="modal-content">
+                        <span class="modal-close">&times;</span>
+                        <div id="element-details"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Таблица растворимости -->
+            <section id="solubility" class="content-section">
+                <h2 data-i18n="solubility_title">Таблица растворимости</h2>
+                <div class="solubility-container">
+                    <div class="legend">
+                        <span class="legend-item"><span class="box soluble"></span> <span data-i18n="legend_soluble">Р — растворимое</span></span>
+                        <span class="legend-item"><span class="box low-soluble"></span> <span data-i18n="legend_low_soluble">М — малорастворимое</span></span>
+                        <span class="legend-item"><span class="box insoluble"></span> <span data-i18n="legend_insoluble">Н — нерастворимое</span></span>
+                        <span class="legend-item"><span class="box hydrolysis"></span> <span data-i18n="legend_hydrolysis">Г — гидролиз</span></span>
+                        <span class="legend-item"><span class="box non-existent"></span> <span data-i18n="legend_non_existent">— не существует</span></span>
+                    </div>
+                    <div id="solubility-table"></div>
+                </div>
+            </section>
+
+            <!-- Валентности -->
+            <section id="valency" class="content-section">
+                <h2 data-i18n="valency_title">Валентности элементов</h2>
+                <div class="info-text">
+                    <p data-i18n="valency_description">Валентность — способность атома образовывать определённое число химических связей.</p>
+                </div>
+                <div id="valency-table"></div>
+            </section>
+
+            <!-- Ряд активности металлов -->
+            <section id="metal-activity" class="content-section">
+                <h2 data-i18n="metal_activity_title">Электрохимический ряд напряжений металлов</h2>
+                <div class="info-text">
+                    <p id="metal-activity-desc"></p>
+                </div>
+                <div id="metal-activity-series"></div>
+                <div class="activity-legend">
+                    <div class="legend-item"><span class="color-box active-metal"></span> <span data-i18n="active_metals">Активные металлы</span></div>
+                    <div class="legend-item"><span class="color-box medium-metal"></span> <span data-i18n="medium_metals">Среднеактивные металлы</span></div>
+                    <div class="legend-item"><span class="color-box hydrogen"></span> <span data-i18n="hydrogen">Водород</span></div>
+                    <div class="legend-item"><span class="color-box weak-metal"></span> <span data-i18n="weak_metals">Слабоактивные металлы</span></div>
+                </div>
+            </section>
+
+            <!-- Индикаторы -->
+            <section id="indicators" class="content-section">
+                <h2 data-i18n="indicators_title">Кислотно-основные индикаторы</h2>
+                <div id="indicators-table"></div>
+            </section>
+
+            <!-- Константы -->
+            <section id="constants" class="content-section">
+                <h2 data-i18n="constants_title">Химические константы</h2>
+                <div id="constants-list"></div>
+            </section>
+
+            <!-- Формулы -->
+            <section id="formulas" class="content-section">
+                <h2 data-i18n="formulas_title">Часто используемые формулы</h2>
+                <div id="formulas-list"></div>
+                
+                <h3 style="margin-top: 40px;" data-i18n="reaction_types_title">Типы химических реакций</h3>
+                <div id="reaction-types"></div>
+            </section>
+
+            <!-- Балансировка реакций -->
+            <section id="balancer" class="content-section">
+                <h2 data-i18n="balancer_title">Балансировка химических уравнений</h2>
+                <div class="balancer-container">
+                    <div class="info-text">
+                        <p data-i18n="balancer_description">Введите химическое уравнение, и система автоматически подберёт коэффициенты для его балансировки.</p>
+                    </div>
+                    <div class="balancer-input-section">
+                        <input type="text" id="balancer-input" placeholder="Например: H2 + O2 = H2O" data-i18n-placeholder="balancer_placeholder">
+                        <button id="balance-btn" onclick="balanceEquation()" data-i18n="balance_button">Уравнять</button>
+                    </div>
+                    <div id="balancer-result" class="balancer-result"></div>
+                    <div class="balancer-examples">
+                        <h4 data-i18n="examples_title">Примеры:</h4>
+                        <button class="example-btn" onclick="loadExample('Fe + O2 = Fe2O3')">Fe + O2 = Fe2O3</button>
+                        <button class="example-btn" onclick="loadExample('C3H8 + O2 = CO2 + H2O')">C3H8 + O2 = CO2 + H2O</button>
+                        <button class="example-btn" onclick="loadExample('KMnO4 + HCl = KCl + MnCl2 + Cl2 + H2O')">KMnO4 + HCl = KCl + MnCl2 + Cl2 + H2O</button>
+                        <button class="example-btn" onclick="loadExample('Al + HCl = AlCl3 + H2')">Al + HCl = AlCl3 + H2</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Модель молекул -->
+            <section id="molecule" class="content-section">
+                <h2 data-i18n="molecule_title">2D Модель молекул</h2>
+                <div class="molecule-controls">
+                    <input type="text" id="molecule-input" placeholder="Введите формулу (например: H2O, CO2, CH4, NH3)" data-i18n-placeholder="molecule_placeholder">
+                    <button id="build-molecule-btn" data-i18n="build_molecule_button">Построить молекулу</button>
+                </div>
+                <div id="molecule-message"></div>
+                <canvas id="molecule-canvas" width="800" height="600"></canvas>
+            </section>
+
+            <!-- Калькулятор -->
+            <section id="calculator" class="content-section">
+                <h2 data-i18n="calculator_title">Химический калькулятор</h2>
+                <div class="calculator-grid">
+                    <div class="calc-card">
+                        <h3 data-i18n="calc_molar_mass">Молярная масса</h3>
+                        <input type="text" id="calc-formula" placeholder="Формула (например: H2O)" data-i18n-placeholder="calc_formula_placeholder">
+                        <button onclick="calculateMolarMass()" data-i18n="calc_button">Рассчитать</button>
+                        <div class="calc-result" id="molar-mass-result"></div>
+                    </div>
+                    
+                    <div class="calc-card">
+                        <h3 data-i18n="calc_amount">Количество вещества (n = m / M)</h3>
+                        <input type="number" id="calc-mass" placeholder="Масса (г)" data-i18n-placeholder="calc_mass_placeholder">
+                        <input type="number" id="calc-molar" placeholder="Молярная масса (г/моль)" data-i18n-placeholder="calc_molar_placeholder">
+                        <button onclick="calculateAmount()" data-i18n="calc_button">Рассчитать</button>
+                        <div class="calc-result" id="amount-result"></div>
+                    </div>
+                    
+                    <div class="calc-card">
+                        <h3 data-i18n="calc_volume">Объём газа (V = n × 22.4)</h3>
+                        <input type="number" id="calc-amount-gas" placeholder="Количество вещества (моль)" data-i18n-placeholder="calc_amount_placeholder">
+                        <button onclick="calculateVolume()" data-i18n="calc_button">Рассчитать</button>
+                        <div class="calc-result" id="volume-result"></div>
+                    </div>
+                    
+                    <div class="calc-card">
+                        <h3 data-i18n="calc_concentration">Концентрация (C = n / V)</h3>
+                        <input type="number" id="calc-n" placeholder="Количество вещества (моль)" data-i18n-placeholder="calc_amount_placeholder">
+                        <input type="number" id="calc-v" placeholder="Объём раствора (л)" data-i18n-placeholder="calc_volume_placeholder">
+                        <button onclick="calculateConcentration()" data-i18n="calc_button">Рассчитать</button>
+                        <div class="calc-result" id="concentration-result"></div>
+                    </div>
+                    
+                    <div class="calc-card">
+                        <h3 data-i18n="calc_mass_fraction">Массовая доля (ω)</h3>
+                        <input type="number" id="calc-m-substance" placeholder="Масса вещества (г)" data-i18n-placeholder="calc_substance_mass_placeholder">
+                        <input type="number" id="calc-m-solution" placeholder="Масса раствора (г)" data-i18n-placeholder="calc_solution_mass_placeholder">
+                        <button onclick="calculateMassFraction()" data-i18n="calc_button">Рассчитать</button>
+                        <div class="calc-result" id="mass-fraction-result"></div>
+                    </div>
+                    
+                    <div class="calc-card">
+                        <h3 data-i18n="calc_density">Плотность (ρ = m / V)</h3>
+                        <input type="number" id="calc-m-density" placeholder="Масса (г)" data-i18n-placeholder="calc_mass_placeholder">
+                        <input type="number" id="calc-v-density" placeholder="Объём (мл)" data-i18n-placeholder="calc_volume_ml_placeholder">
+                        <button onclick="calculateDensity()" data-i18n="calc_button">Рассчитать</button>
+                        <div class="calc-result" id="density-result"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- База теории -->
+            <section id="theory" class="content-section">
+                <h2 data-i18n="theory_title">База знаний по химии</h2>
+                <div class="theory-grid" id="theory-grid"></div>
+            </section>
+
+            <!-- Конспектирование -->
+            <section id="notes" class="content-section">
+                <h2 data-i18n="notes_title">Конспектирование текста</h2>
+                <div class="notes-container">
+                    <div class="info-text">
+                        <p data-i18n="notes_description">Вставьте текст по химии, и система автоматически создаст подробный конспект с ключевыми понятиями, формулами и вопросами для самопроверки.</p>
+                    </div>
+                    <textarea id="notes-input" placeholder="Вставьте или введите текст для конспектирования..." data-i18n-placeholder="notes_placeholder"></textarea>
+                    <div class="notes-button-group">
+                        <button id="make-notes-btn" onclick="makeNotes()" data-i18n="make_notes_button">Сделать конспект</button>
+                        <button id="clear-notes-btn" onclick="clearNotes()" data-i18n="clear_notes_button">Очистить текст</button>
+                    </div>
+                    
+                    <div id="notes-output" class="notes-output" style="display: none;">
+                        <div class="notes-actions">
+                            <button onclick="copyNotes()">📋 <span data-i18n="copy_button">Скопировать</span></button>
+                            <button onclick="downloadNotes()">💾 <span data-i18n="download_button">Скачать TXT</span></button>
+                        </div>
+                        <div id="notes-content"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Тесты -->
+            <section id="tests" class="content-section">
+                <h2 data-i18n="tests_title">Тестирование знаний</h2>
+                <div class="test-selection">
+                    <button class="test-level-btn" onclick="startTest('easy')" data-i18n="test_easy">Лёгкий уровень (10 вопросов)</button>
+                    <button class="test-level-btn" onclick="startTest('medium')" data-i18n="test_medium">Средний уровень (25 вопросов)</button>
+                    <button class="test-level-btn" onclick="startTest('hard')" data-i18n="test_hard">Сложный уровень (15 вопросов)</button>
+                </div>
+                
+                <div id="test-container" style="display: none;">
+                    <div class="test-header">
+                        <button class="test-exit-btn" onclick="exitTest()" title="Выйти из теста">✕</button>
+                        <div class="test-progress">
+                            <span id="test-question-number"></span>
+                            <div class="progress-bar">
+                                <div id="progress-fill" class="progress-fill"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="test-question-container"></div>
+                    
+                    <div class="test-navigation">
+                        <button id="test-prev-btn" onclick="prevQuestion()" disabled data-i18n="prev_button">Назад</button>
+                        <button id="test-next-btn" onclick="nextQuestion()" data-i18n="next_button">Далее</button>
+                        <button id="test-submit-btn" onclick="submitTest()" style="display: none;" data-i18n="submit_button">Завершить тест</button>
+                    </div>
+                </div>
+                
+                <div id="test-results" style="display: none;">
+                    <h3 data-i18n="test_results_title">Результаты теста</h3>
+                    <div id="test-score"></div>
+                    <div id="test-details"></div>
+                    <button onclick="resetTest()" data-i18n="retry_button">Пройти ещё раз</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="translations.js"></script>
+    <script src="balancer.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
